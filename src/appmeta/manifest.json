@@ -1,0 +1,9 @@
+{
+  "format_version": 1,
+  "id": "app.alex.metronome",
+  "name": "Click",
+  "version": "0.7.3",
+  "api_version": "27.14.0",
+  "description": "A metronome with tap tempo for BUSY Bar.",
+  "author": "Alex"
+}

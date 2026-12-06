@@ -1,0 +1,27 @@
+{
+  "name": "busy-bar-metronome",
+  "private": true,
+  "version": "0.7.3",
+  "description": "A metronome with tap tempo for BUSY Bar.",
+  "author": "Alex",
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc",
+    "build": "busy-cli build --bundle",
+    "app:install": "busy-cli app install",
+    "app:uninstall": "busy-cli app uninstall",
+    "app:run": "busy-cli app run",
+    "app:stop": "busy-cli app stop",
+    "assets": "python3 tools/make_assets.py"
+  },
+  "engines": {
+    "node": ">=24 <26"
+  },
+  "devDependencies": {
+    "@busy-app/cli": "^0.6.0",
+    "typescript": "~6.0.3"
+  },
+  "dependencies": {
+    "@busy-app/busy-lib": "^0.21.1"
+  }
+}

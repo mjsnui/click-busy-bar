@@ -1,0 +1,81 @@
+{
+  "format_version": 1,
+  "version": 1,
+  "fields": {
+    "volume_percent": {
+      "label": "Volume",
+      "description": "BUSY Bar speaker volume when Click starts",
+      "type": "enum",
+      "default": "5",
+      "options": [
+        { "value": "0", "label": "0%" },
+        { "value": "5", "label": "5%" },
+        { "value": "10", "label": "10%" },
+        { "value": "15", "label": "15%" },
+        { "value": "20", "label": "20%" },
+        { "value": "25", "label": "25%" },
+        { "value": "30", "label": "30%" },
+        { "value": "35", "label": "35%" },
+        { "value": "40", "label": "40%" },
+        { "value": "45", "label": "45%" },
+        { "value": "50", "label": "50%" },
+        { "value": "55", "label": "55%" },
+        { "value": "60", "label": "60%" },
+        { "value": "65", "label": "65%" },
+        { "value": "70", "label": "70%" },
+        { "value": "75", "label": "75%" },
+        { "value": "80", "label": "80%" },
+        { "value": "85", "label": "85%" },
+        { "value": "90", "label": "90%" },
+        { "value": "95", "label": "95%" },
+        { "value": "100", "label": "100%" }
+      ]
+    },
+    "default_bpm": {
+      "label": "BPM",
+      "type": "integer",
+      "default": 120,
+      "min": 30,
+      "max": 252
+    },
+    "default_signature": {
+      "label": "Time signature",
+      "description": "Starting beat count and rhythm when Click starts",
+      "type": "enum",
+      "default": "4/4",
+      "options": [
+        { "value": "2/2", "label": "2/2" },
+        { "value": "3/2", "label": "3/2" },
+        { "value": "4/2", "label": "4/2" },
+        { "value": "1/4", "label": "1/4" },
+        { "value": "2/4", "label": "2/4" },
+        { "value": "3/4", "label": "3/4" },
+        { "value": "4/4", "label": "4/4" },
+        { "value": "5/4", "label": "5/4" },
+        { "value": "6/4", "label": "6/4" },
+        { "value": "7/4", "label": "7/4" },
+        { "value": "8/4", "label": "8/4" },
+        { "value": "9/4", "label": "9/4" },
+        { "value": "3/8", "label": "3/8" },
+        { "value": "4/8", "label": "4/8" },
+        { "value": "5/8", "label": "5/8" },
+        { "value": "6/8", "label": "6/8" },
+        { "value": "7/8", "label": "7/8" },
+        { "value": "8/8", "label": "8/8" },
+        { "value": "9/8", "label": "9/8" },
+        { "value": "10/8", "label": "10/8" },
+        { "value": "12/8", "label": "12/8" }
+      ]
+    },
+    "colour_scheme": {
+      "label": "Colour scheme",
+      "type": "enum",
+      "default": "neutral",
+      "options": [
+        { "value": "neutral", "label": "Neutral" },
+        { "value": "lcd", "label": "LCD" },
+        { "value": "earthy", "label": "Earthy" }
+      ]
+    }
+  }
+}
