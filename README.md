@@ -2,7 +2,7 @@
 
 A metronome with a persistent front selector and a monochrome LCD with control hints on the rear.
 
-![LCD front display at 120 BPM and four beats](screenshots/front-lcd.png)
+![LCD front display at 120 BPM and four beats](screenshots/front-lcd-@3.png)   ![Neutral front display at 140 BPM and three beats](screenshots/front-neutral-@3.png)
 
 [See the other display captures](screenshots/).
 
