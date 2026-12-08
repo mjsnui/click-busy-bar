@@ -1,4 +1,3 @@
-import { device } from "@shared/device";
 import { applySpeakerVolume, loadSetup } from "@shared/settings";
 import { createDisplay } from "./display";
 import {
@@ -13,10 +12,20 @@ const SAVE_DELAY_MS = 2000;
 const SPEAKER_PREROLL_MS = 160;
 const TAP_TIMEOUT_MS = 2100;
 const MINUTE_MS = 60000;
+const SOUND_BODIES = {
+  accent: soundBody("accent"),
+  beat: soundBody("beat"),
+  division: soundBody("division"),
+  silence: soundBody("silence"),
+};
 
 type Timer = ReturnType<typeof setTimeout>;
 
 const defaults: Preferences = { bpm: 120, beats: 4, divisions: 1, sound: true };
+
+function soundBody(sound: string): string {
+  return JSON.stringify({ application_name: manifest.id, path: `sounds/${sound}.snd` });
+}
 
 function restore(): Preferences {
   try {
@@ -115,11 +124,18 @@ function main(): void {
     else stopAudioRequest();
   }
 
-  function playSound(sound: string): void {
+  function playSound(sound: keyof typeof SOUND_BODIES): void {
     if (exiting || audioBusy || Date.now() < audioRetryAt) return;
     audioUsed = true;
     audioBusy = true;
-    void device.AudioPlay({ application_name: manifest.id, path: `sounds/${sound}.snd` }).then(() => {
+    // Reuse the request body and check only the status on each pulse.
+    void fetch(AUDIO_URL, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: SOUND_BODIES[sound],
+    }).then((response) => {
+      if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    }).then(() => {
       audioRetryAt = 0;
       audioSettled();
     }, (error: unknown) => {

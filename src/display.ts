@@ -9,6 +9,10 @@ type Screen = "front" | "back";
 const REAR_INK = "#111111FF";
 const LIGHT = "#DDDDDDFF";
 const BLACK = "#000000FF";
+const RAIL_COLUMNS = 5;
+const REAR_RAIL_Y = 50;
+const REAR_MARK_DIM = "#777777";
+const REAR_MARK_LIT = "#121212";
 const SELECTOR_X = { rhythm: 5, tempo: 25, beats: 66 };
 const COLOURS: Record<ColourScheme, { bpm: string; rhythm: string }> = {
   neutral: { bpm: "#F5F2D9FF", rhythm: "#FFDC84FF" },
@@ -56,9 +60,12 @@ function frontSettings(view: View): Element[] {
 function frontPulse(view: View): Element[] {
   const needle = view.beat < 0 ? "center" : view.swing ? "left" : "right";
   const prefix = `front_${view.scheme}`;
+  const beat = Math.max(0, view.beat);
+  const x = 39 + (beat % RAIL_COLUMNS) * 5;
+  const y = view.beats <= RAIL_COLUMNS ? 6 : 2 + Math.floor(beat / RAIL_COLUMNS) * 7;
   return [
     image("front-needle", "front", `${prefix}_needle_${needle}`, 3, 12),
-    image("front-beats", "front", `${prefix}_beats_${view.beats}_${view.beat + 1}`, 39, 2),
+    image("front-beat-highlight", "front", `${prefix}_beat_highlight`, x, y, 2),
   ];
 }
 
@@ -99,22 +106,23 @@ function controls(view: View): Element[] {
   ];
 }
 
-function rearPulse(view: View): Element[] {
-  const count = view.tapping ? 4 : view.beats;
-  const active = view.tapping ? view.taps - 1 : view.beat;
+function rearRailGeometry(count: number) {
   const cell = Math.floor(128 / count);
   const mark = Math.min(cell - 1, 12);
-  const rows: string[] = [];
-  for (let y = 0; y < 5; y++) {
-    let row = "";
-    for (let i = 0; i < count; i++) {
-      const color = i === active ? "1" : "0";
-      row += (i === 0 || i === active || y >= 2 ? color : ".").repeat(mark);
-      row += ".".repeat(cell - mark);
-    }
-    rows.push(row.slice(0, count * cell - cell + mark));
-  }
-  const width = rows[0].length;
+  const width = (count - 1) * cell + mark;
+  return { cell, mark, width, x: Math.floor((146 - width) / 2) };
+}
+
+function rearBeatRail(count: number): Element {
+  const { cell, mark, width, x } = rearRailGeometry(count);
+  const top = "0".repeat(mark) + ".".repeat(width - mark);
+  const bottom = ("0".repeat(mark) + ".".repeat(cell - mark)).repeat(count).slice(0, width);
+  return bitmap("back-rail", x, REAR_RAIL_Y, [top, top, bottom, bottom, bottom], [REAR_MARK_DIM]);
+}
+
+function rearPulse(view: View): Element[] {
+  const active = view.tapping ? view.taps - 1 : view.beat;
+  const { cell, mark, x: railX } = rearRailGeometry(view.tapping ? 4 : view.beats);
   let needle = "center";
   let x = 18;
   let y = 33;
@@ -124,8 +132,11 @@ function rearPulse(view: View): Element[] {
     y = 34;
   }
   return [
-    bitmap("back-rail", Math.floor((146 - width) / 2), 50, rows,
-      ["#777777", "#121212"]),
+    {
+      id: "back-beat-highlight", type: "rectangle", display: "back", align: "top_left", z_index: 3,
+      x: railX + Math.max(0, active) * cell, y: REAR_RAIL_Y, width: mark, height: 5,
+      fill: "solid", fill_colors: [active < 0 ? REAR_MARK_DIM + "FF" : REAR_MARK_LIT + "FF"], border_width: 0,
+    },
     image("needle", "back", `needle_${needle}`, x, y),
   ];
 }
@@ -143,10 +154,12 @@ export function createDisplay(view: View) {
     if (stopped || drawing || retry !== undefined) return;
     const values = `${view.bpm}/${view.beats}/${view.divisions}`;
     const pulse = `${view.beats}/${view.beat}/${view.swing}`;
+    const count = view.tapping ? 4 : view.beats;
     const keys = [
       view.scheme, `${values}/${view.scheme}`, `${view.field}/${view.scheme}`,
       `${values}/${view.field}/${view.sound}`,
       `${view.sound}/${view.tapping}`,
+      `${view.scheme}/${view.beats}`, String(count),
       `${pulse}/${view.scheme}`, `${pulse}/${view.tapping}/${view.taps}`,
     ];
     const build = [
@@ -156,7 +169,10 @@ export function createDisplay(view: View) {
       ],
       () => frontSettings(view),
       () => [image("front-selector", "front", `front_${view.scheme}_selector`, SELECTOR_X[view.field], 0)],
-      () => rearSettings(view), () => controls(view), () => frontPulse(view), () => rearPulse(view),
+      () => rearSettings(view), () => controls(view),
+      () => [image("front-beats", "front", `front_${view.scheme}_beat_rail_${view.beats}`, 39, 2)],
+      () => [rearBeatRail(count)],
+      () => frontPulse(view), () => rearPulse(view),
     ];
     const full = invalidated;
     const elements: Element[] = [];

@@ -149,15 +149,15 @@ def make_front(directory, theme, art, beat_digits):
 
     beat_lit = figma_sprite(lit, 3, 5)
     beat_dim = figma_sprite(unlit, 3, 5)
+    beat_lit.save(directory / f"{prefix}_beat_highlight.png")
     columns = 5
     for count in range(1, 11):
-        for active in range(count + 1):
-            rail = Canvas(23, 12)
-            for i in range(count):
-                row, col = divmod(i, columns)
-                y = row * 7 if count > columns else 4
-                rail.paste(beat_lit if i == max(0, active - 1) else beat_dim, col * 5, y)
-            rail.save(directory / f"{prefix}_beats_{count}_{active}.png")
+        rail = Canvas(23, 12)
+        for i in range(count):
+            row, col = divmod(i, columns)
+            y = row * 7 if count > columns else 4
+            rail.paste(beat_dim, col * 5, y)
+        rail.save(directory / f"{prefix}_beat_rail_{count}.png")
 
 
 def make_rear(directory):
