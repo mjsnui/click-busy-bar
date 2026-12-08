@@ -13,7 +13,8 @@ export async function loadSetup() {
   const setup = await device.AppsSettingsGet({ app_id: manifest.id }, requestOptions);
   if (setup.version !== 1) return {};
   const values = setup.values;
-  const volume = values.volume_percent;
+  // The previous key could contain an automatically stored 5% default.
+  const volume = values.speaker_volume;
   const scheme: ColourScheme = values.colour_scheme === "lcd" || values.colour_scheme === "earthy"
     ? values.colour_scheme : "neutral";
   return {

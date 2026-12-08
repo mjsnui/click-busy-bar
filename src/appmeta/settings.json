@@ -2,12 +2,13 @@
   "format_version": 1,
   "version": 1,
   "fields": {
-    "volume_percent": {
+    "speaker_volume": {
       "label": "Volume",
-      "description": "BUSY Bar speaker volume when Click starts",
+      "description": "Use the current speaker volume or set a level when Click starts",
       "type": "enum",
-      "default": "5",
+      "default": "system",
       "options": [
+        { "value": "system", "label": "System" },
         { "value": "0", "label": "0%" },
         { "value": "5", "label": "5%" },
         { "value": "10", "label": "10%" },

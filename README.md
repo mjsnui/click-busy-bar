@@ -29,7 +29,7 @@ Choose **Setup** under **Click** in the BUSY Bar Apps menu, or edit the settings
 
 | Setting | Effect |
 | --- | --- |
-| Volume | Sets the Bar’s system speaker volume when Click starts. Choose 0–100% in 5% steps. Hold Start to mute or unmute just the click during a session. |
+| Volume | **System** uses the Bar’s current speaker volume. Choose a percentage from 0–100% in 5% steps to set the Bar’s system volume each time Click starts. The chosen volume stays in effect after you exit. Hold Start to mute or unmute just the click. |
 | BPM | Sets the starting tempo, from 30–252 BPM. |
 | Time signature | Sets the starting beat count and rhythm. 6/8, 9/8, and 12/8 start with two, three, or four dotted-quarter pulses per bar and three eighth-note clicks per pulse. Other presets start with one click per written beat unit. |
 | Colour scheme | Sets the front display to Neutral, LCD, or Earthy. |
